@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Atrapa el boton</title>
+
+    <style>
+        body {
+            text-align: center;
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Atrapa el boton</h1>
+    <p>Presiona el boton para ganar puntos</p>
+
+    <h2 id="puntos">Puntos: 0</h2>
+
+    <button onclick="jugar()" id="boton">
+        ¡Atrápame!
+    </button>
+
+    <script>
+        let puntos = 0;
+
+        function jugar() {
+            puntos++;
+
+            document.getElementById("puntos").innerHTML =
+            "Puntos: " + puntos;
+
+            let boton = document.getElementById("boton");
+
+            boton.style.marginLeft =
+            Math.floor(Math.random() * 150) + "px";
+
+            if (puntos == 5) {
+                alert("¡Ganaste!");
+                puntos = 0;
+            }
+        }
+    </script>
+
+</body>
+</html>
